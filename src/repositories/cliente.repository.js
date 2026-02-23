@@ -12,12 +12,12 @@ export async function FindAll() {
     return result.rows;
 }
 
-export async function FindById(id) {
+export async function FindById(nit) {
   const conn = await getConnection();
 
   const result = await conn.execute(
-        `SELECT * FROM GRA_CLIENTE WHERE CLI_Cliente = :id`,
-         {id}
+        `SELECT * FROM GRA_CLIENTE WHERE CLI_NIT = :nit`,
+         {nit}
     );
 
     await conn.close();
@@ -65,12 +65,12 @@ export async function Create(cliente) {
   }
 }
 
-export async function Update(id, cliente) {
+export async function Update(nit, cliente) {
   const conn = await getConnection();
   try {
     // Creamos solo los campos que no sean null
     const sets = [];
-    const binds = { id };
+    const binds = { nit };
     for (const key in cliente) {
       if (cliente[key] !== null) {
         sets.push(`${key.toUpperCase()} = :${key}`);
@@ -79,7 +79,7 @@ export async function Update(id, cliente) {
     }
     if (sets.length === 0) return { message: "Nada que actualizar" };
 
-    const sql = `UPDATE GRA_CLIENTE SET ${sets.join(", ")} WHERE CLI_Cliente = :id`;
+    const sql = `UPDATE GRA_CLIENTE SET ${sets.join(", ")} WHERE CLI_NIT = :nit`;
     const result = await conn.execute(sql, binds, { autoCommit: true });
     if (result.rowsAffected === 0) return { message: "Cliente no encontrado" };
     return { message: "Cliente actualizado correctamente" };
@@ -88,12 +88,12 @@ export async function Update(id, cliente) {
   }
 }
 
-export async function Delete(id) {
+export async function Delete(nit) {
   const conn = await getConnection();
   try {
     const result = await conn.execute(
-      `DELETE FROM GRA_CLIENTE WHERE CLI_Cliente = :id`,
-      { id },
+      `DELETE FROM GRA_CLIENTE WHERE CLI_NIT = :nit`,
+      { nit },
       { autoCommit: true }
     );
     if (result.rowsAffected === 0) return { message: "Cliente no encontrado" };

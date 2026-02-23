@@ -11,8 +11,8 @@ export async function GetAll(req, res) {
 
 export async function GetOne(req, res) {
   try {
-    const id = req.params.id;
-    const cliente = await service.GetCliente(id);
+    const nit = req.params.nit;
+    const cliente = await service.GetCliente(nit);
     res.status(200).json(cliente);
   } catch (error) {
     res.status(404).json({ message: error.message });
@@ -30,8 +30,8 @@ export async function CreateCliente(req, res) {
 
 export async function UpdateCliente(req, res) {
   try {
-    const id = req.params.id;
-    const result = await service.UpdateCliente(id, req.body);
+    const nit = req.params. nit;
+    const result = await service.UpdateCliente(nit, req.body);
     res.status(200).json(result);
   } catch (error) {
     res.status(400).json({ message: error.message });
@@ -40,8 +40,8 @@ export async function UpdateCliente(req, res) {
 
 export async function DeleteCliente(req, res) {
   try {
-    const id = req.params.id;
-    const result = await service.DeleteCliente(id);
+    const nit = req.params.nit;
+    const result = await service.DeleteCliente(nit);
     res.status(200).json(result);
   } catch (error) {
     res.status(404).json({ message: error.message });

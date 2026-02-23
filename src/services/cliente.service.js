@@ -8,8 +8,8 @@ export async function GetClientes() {
   return clientes.map(toClienteResponseDTO);
 }
 
-export async function GetCliente(id) {
-  const cliente = await repository.FindById(id);
+export async function GetCliente(nit) {
+  const cliente = await repository.FindById(nit);
   if (!cliente) throw new Error("Cliente no encontrado");
   return toClienteResponseDTO(cliente);
 }
@@ -20,13 +20,13 @@ export async function CreateCliente(data) {
   return result;
 }
 
-export async function UpdateCliente(id, data) {
+export async function UpdateCliente(nit, data) {
   const dto = new toClienteUpdateDTO(data);
-  const result = await repository.Update(id, dto);
+  const result = await repository.Update(nit, dto);
   return result;
 }
 
-export async function DeleteCliente(id) {
-  const result = await repository.Delete(id);
+export async function DeleteCliente(nit) {
+  const result = await repository.Delete(nit);
   return result;
 }

@@ -24,24 +24,24 @@ router.get("/", controller.GetAll);
 
 /**
  * @swagger
- * /api/clientes/{id}:
+ * /api/clientes/{nit}:
  *   get:
- *     summary: Obtener un cliente por ID
+ *     summary: Obtener un cliente por NIT
  *     tags: [Clientes]
  *     parameters:
  *       - in: path
- *         name: id
+ *         name: nit
  *         required: true
  *         description: ID del cliente
  *         schema:
- *           type: integer
+ *           type: number
  *     responses:
  *       200:
  *         description: Cliente encontrado
  *       404:
  *         description: Cliente no encontrado
  */
-router.get("/:id", controller.GetOne);
+router.get("/:nit", controller.GetOne);
 
 /**
  * @swagger
@@ -101,13 +101,13 @@ router.post("/", controller.CreateCliente);
 
 /**
  * @swagger
- * /api/clientes/{id}:
+ * /api/clientes/{nit}:
  *   patch:
  *     summary: Actualizar cliente
  *     tags: [Clientes]
  *     parameters:
  *       - in: path
- *         name: id
+ *         name: nit
  *         required: true
  *         schema:
  *           type: integer
@@ -123,17 +123,17 @@ router.post("/", controller.CreateCliente);
  *       404:
  *         description: Cliente no encontrado
  */
-router.patch("/:id", controller.UpdateCliente);
+router.patch("/:nit", controller.UpdateCliente);
 
 /**
  * @swagger
- * /api/clientes/{id}:
+ * /api/clientes/{nit}:
  *   delete:
  *     summary: Eliminar un cliente
  *     tags: [Clientes]
  *     parameters:
  *       - in: path
- *         name: id
+ *         name: nit
  *         required: true
  *         schema:
  *           type: integer
@@ -143,6 +143,6 @@ router.patch("/:id", controller.UpdateCliente);
  *       404:
  *         description: Cliente no encontrado
  */
-router.delete("/:id", controller.DeleteCliente);
+router.delete("/:nit", controller.DeleteCliente);
 
 export default router;
