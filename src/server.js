@@ -8,7 +8,9 @@ import rolRoutes from "./routes/rol.routes.js";
 import tipoRoutes from "./routes/tipo.routes.js";
 import empleadoRoutes from "./routes/empleado.routes.js";
 import clienteRoutes from "./routes/cliente.routes.js";
-
+import usuarioRoutes from "./routes/usuario.routes.js";
+import ventaRoutes from "./routes/venta.routes.js";
+import productoRoutes from "./routes/producto.routes.js";
 
 
 
@@ -43,6 +45,10 @@ app.use("/api/roles", rolRoutes);
 app.use("/api/tipos", tipoRoutes);
 app.use("/api/empleados", empleadoRoutes);
 app.use("/api/clientes", clienteRoutes);
+app.use("/api/usuarios", usuarioRoutes);
+app.use("/api/ventas", ventaRoutes);
+app.use("/api/productos", productoRoutes);
+
 
 
 

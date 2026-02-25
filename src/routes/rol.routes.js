@@ -66,7 +66,7 @@ router.post("/", controller.Create);
 /**
  * @swagger
  * /api/roles/{id}:
- *   put:
+ *   patch:
  *     summary: Actualizar un rol
  *     tags: [Roles]
  *     parameters:
@@ -90,7 +90,7 @@ router.post("/", controller.Create);
  *       404:
  *         description: Rol no encontrado
  */
-router.put("/:id", controller.Update);
+router.patch("/:id", controller.Update);
 
 /**
  * @swagger

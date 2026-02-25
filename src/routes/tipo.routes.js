@@ -66,7 +66,7 @@ router.post("/", controller.Create);
 /**
  * @swagger
  * /api/tipos/{id}:
- *   put:
+ *   patch:
  *     summary: Actualizar un tipo de pago
  *     tags: [Tipos]
  *     parameters:
@@ -90,7 +90,7 @@ router.post("/", controller.Create);
  *       404:
  *         description: Tipo no encontrado
  */
-router.put("/:id", controller.Update);
+router.patch("/:id", controller.Update);
 
 /**
  * @swagger
